@@ -444,8 +444,44 @@ body {
 }
 
 .registration-copy p {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-size: 1.02rem;
+  color: var(--ink-muted);
+}
+
+/* Foto do profissional na seção da ficha de cadastro */
+.lead-photo-card {
+  margin: 0 0 18px;
+  background: var(--bg-surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+}
+
+.lead-photo-img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.lead-photo-caption {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lead-photo-caption strong {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.lead-photo-caption span {
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -688,5 +724,9 @@ body {
 
   .form-box {
     padding: 20px;
+  }
+
+  .lead-photo-img {
+    height: 195px;
   }
 }
