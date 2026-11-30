@@ -181,7 +181,7 @@
 
             <ul class="checklist">
               <li>✓ Nome, WhatsApp (DDD 92) e zonas de Manaus onde atende</li>
-              <li>✓ Especialidade principal e foto de perfil opcional</li>
+              <li>✓ Até 6 áreas de atuação e foto de perfil opcional</li>
               <li>✓ Análise do perfil e prioridade para os 50 primeiros aprovados</li>
             </ul>
             <p class="fineprint">
@@ -221,24 +221,50 @@
             </div>
 
             <div class="field">
-              <label for="especialidade">Especialidade principal</label>
-              <select id="especialidade" name="especialidade">
-                <option value="">Selecione sua especialidade</option>
-                <option value="Eletricista">Eletricista</option>
-                <option value="Encanador">Encanador</option>
-                <option value="Refrigeração/Ar-Condicionado">Refrigeração/Ar-Condicionado</option>
-                <option value="Pedreiro/Alvenaria">Pedreiro/Alvenaria</option>
-                <option value="Pintor">Pintor</option>
-                <option value="Montador de Móveis">Montador de Móveis</option>
-                <option value="Marceneiro">Marceneiro</option>
-                <option value="Serralheiro">Serralheiro</option>
-                <option value="Técnico em Informática/Redes">Técnico em Informática/Redes</option>
-                <option value="Diarista/Limpeza">Diarista/Limpeza</option>
-                <option value="Jardineiro/Poda">Jardineiro/Poda</option>
-                <option value="Chaveiro">Chaveiro</option>
-                <option value="Outro Serviço">Outro Serviço</option>
+              <div class="field-label-row">
+                <label for="especialidade-select">Campos de atuação</label>
+                <span id="specialty-counter" class="counter-pill">0 de 6 selecionados</span>
+              </div>
+              <select id="especialidade-select" aria-label="Escolha um campo de atuação para adicionar">
+                <option value="">+ Selecione uma especialidade para adicionar...</option>
+                <optgroup label="Manutenção, Obras e Instalações">
+                  <option value="Eletricista">Eletricista</option>
+                  <option value="Encanador">Encanador</option>
+                  <option value="Refrigeração/Ar-Condicionado">Refrigeração/Ar-Condicionado</option>
+                  <option value="Pedreiro/Alvenaria">Pedreiro/Alvenaria</option>
+                  <option value="Pintor">Pintor</option>
+                  <option value="Montador de Móveis">Montador de Móveis</option>
+                  <option value="Marceneiro">Marceneiro</option>
+                  <option value="Serralheiro">Serralheiro</option>
+                  <option value="Instalador de Painéis Solares Residenciais">
+                    Instalador de Painéis Solares Residenciais
+                  </option>
+                  <option value="Limpador de Painéis Solares Residenciais">
+                    Limpador de Painéis Solares Residenciais
+                  </option>
+                  <option value="Lavador de Telhado">Lavador de Telhado</option>
+                </optgroup>
+                <optgroup label="Automotivo e Transporte">
+                  <option value="Mecânico de Auto a Domicílio">Mecânico de Auto a Domicílio</option>
+                  <option value="Motorista Particular">Motorista Particular</option>
+                  <option value="Frete e Pequenas Mudanças">Frete e Pequenas Mudanças</option>
+                  <option value="Mototáxi">Mototáxi</option>
+                </optgroup>
+                <optgroup label="Casa, Educação e Tecnologia">
+                  <option value="Professor de Reforço Escolar">Professor de Reforço Escolar</option>
+                  <option value="Técnico em Informática/Redes">Técnico em Informática/Redes</option>
+                  <option value="Diarista/Limpeza">Diarista/Limpeza</option>
+                  <option value="Jardineiro/Poda">Jardineiro/Poda</option>
+                  <option value="Chaveiro">Chaveiro</option>
+                  <option value="Outro Serviço">Outro Serviço</option>
+                </optgroup>
               </select>
-              <small class="error-msg" data-error-for="especialidade"></small>
+
+              <div id="selected-specialties" class="selected-list" hidden aria-live="polite">
+                <span class="selected-list-title">Suas especialidades selecionadas (confira antes de enviar):</span>
+                <ul id="selected-specialties-ul" class="selected-chips"></ul>
+              </div>
+              <small class="error-msg" data-error-for="especialidades"></small>
             </div>
 
             <fieldset class="field">
@@ -256,12 +282,26 @@
 
             <div class="field">
               <label for="foto_perfil">Foto de perfil <small>(opcional, até 5 MB)</small></label>
-              <input
-                id="foto_perfil"
-                name="foto_perfil"
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-              />
+              <div class="photo-upload-row">
+                <div class="avatar-preview-wrap" id="avatar-preview-wrap" aria-label="Prévia da foto de perfil">
+                  <img id="avatar-preview-img" src="" alt="Prévia circular da sua foto de perfil" hidden />
+                  <span id="avatar-placeholder" class="avatar-placeholder" aria-hidden="true">👤</span>
+                </div>
+                <div class="photo-input-col">
+                  <input
+                    id="foto_perfil"
+                    name="foto_perfil"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                  />
+                  <div class="photo-helper-row">
+                    <small class="photo-hint">Confira no círculo ao lado como sua foto vai ficar.</small>
+                    <button type="button" id="remove-photo-btn" class="text-btn" hidden>
+                      Remover foto
+                    </button>
+                  </div>
+                </div>
+              </div>
               <small class="error-msg" data-error-for="foto_perfil"></small>
             </div>
 
